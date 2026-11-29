@@ -74,6 +74,9 @@ audio.volume = 0.5;
 
 enter.addEventListener("click", () => {
   enter.classList.add("hidden");
+  audio.muted = false;
+  audio.volume = lastVol;
+  audio.load();
   audio.play().catch(() => {});
 });
 
