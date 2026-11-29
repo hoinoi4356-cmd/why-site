@@ -1,10 +1,10 @@
 const NICK = "Why?";
 
 const LINKS = {
-  discord: "https://discord.com/users/1520432200368259233",
-  tiktok: "https://www.tiktok.com/@ktfanik",
+  discord: "https://discord.com/users/1131357382866387055",
   twitch: "#",
   steam: "https://steamcommunity.com/profiles/76561199502719222/",
+  telegram: "#",
 };
 
 for (const [key, url] of Object.entries(LINKS)) {
