@@ -4,7 +4,7 @@ const LINKS = {
   discord: "https://discord.com/users/1131357382866387055",
   twitch: "#",
   steam: "https://steamcommunity.com/profiles/76561199502719222/",
-  telegram: "#",
+  telegram: "https://t.me/pemiyi",
 };
 
 for (const [key, url] of Object.entries(LINKS)) {
