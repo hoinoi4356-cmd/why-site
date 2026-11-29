@@ -20,22 +20,26 @@ function setViews(n) {
 }
 
 async function realCount() {
+  let n = parseInt(localStorage.getItem("why_views") || "15000", 10);
   try {
     const res = await fetch("https://abacus.jasoncameron.dev/hit/why/views", { mode: "cors" });
-    const data = await res.json();
-    setViews(data.value);
-  } catch (e) {
-    setViews(parseInt(localStorage.getItem("why_views") || "15000", 10));
-  }
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data.value === "number") {
+        n = Math.max(n, data.value);
+        localStorage.setItem("why_views", String(n));
+        setViews(n);
+        return;
+      }
+    }
+  } catch (e) { /* fall back to local counter */ }
+  n += 1;
+  localStorage.setItem("why_views", String(n));
+  setViews(n);
 }
 
 function viewCount() {
   if (!localStorage.getItem("why_views")) localStorage.setItem("why_views", "15000");
-  if (sessionStorage.getItem("why_counted")) {
-    setViews(parseInt(localStorage.getItem("why_views") || "15000", 10));
-    return;
-  }
-  sessionStorage.setItem("why_counted", "1");
   realCount();
 }
 
