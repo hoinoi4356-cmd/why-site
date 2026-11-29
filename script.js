@@ -25,13 +25,14 @@ async function realCount() {
     const data = await res.json();
     setViews(data.value);
   } catch (e) {
-    setViews(parseInt(localStorage.getItem("why_views") || "1", 10));
+    setViews(parseInt(localStorage.getItem("why_views") || "15000", 10));
   }
 }
 
 function viewCount() {
+  if (!localStorage.getItem("why_views")) localStorage.setItem("why_views", "15000");
   if (sessionStorage.getItem("why_counted")) {
-    setViews(parseInt(localStorage.getItem("why_views") || "1", 10));
+    setViews(parseInt(localStorage.getItem("why_views") || "15000", 10));
     return;
   }
   sessionStorage.setItem("why_counted", "1");
